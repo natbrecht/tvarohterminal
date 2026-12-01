@@ -1,0 +1,248 @@
+    <div id="container" data-init="" style="min-width: 310px; height: 230px; margin: 0 auto"></div>
+
+    <script>
+        function setDates(getDates, count){
+
+            var thisDates = [];
+            var nowDate = new Date(new Date().getTime()).toLocaleDateString();
+
+            if(!count){
+                count = 7;
+            }
+            if(window.innerWidth <= 767){
+                count = 30;
+            }
+
+            for(var item in getDates){
+                if(getDates[item].replace('<br>',' ') === nowDate){
+                    nowDatePoint = Math.ceil(item / count);
+                    count = 1;
+                }
+
+                if(item % count === 0){
+                    var date = getDates[item].split('.');
+                    if(window.innerWidth <= 1200){
+                        thisDates.push(date[0] +'. '+date[1] + '. ' +date[2]);
+                    }else{
+                        thisDates.push(date[0] +'. '+date[1] + '.<br>' +date[2]);
+                    }
+                }
+            }
+            return thisDates;
+        }
+        var graph_data = {"low":"[1787176800000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1787263200000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1787349600000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1787436000000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1787522400000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1787608800000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1787695200000, 0, ], [1787781600000, 0, ], [1787868000000, 0, ], [1787954400000, 0, ], [1788040800000, 0, ], [1788127200000, 0, ], [1788213600000, 0, ], [1788300000000, 0, ], [1788386400000, 0, ], [1788472800000, 0, ], [1788559200000, 0, ], [1788645600000, 0, ], [1788732000000, 0, ], [1788818400000, 0, ], [1788904800000, 0, ], [1788991200000, 0, ], [1789077600000, 0, ], [1789164000000, 0, ], [1789250400000, 0, ], [1789336800000, 0, ], [1789423200000, 0, ], [1789509600000, 0, ], [1789596000000, 0, ], [1789682400000, 0, ], [1789768800000, 0, ], [1789855200000, 0, ], [1789941600000, 0, ], [1790028000000, 0, ], [1790114400000, 0, ], [1790200800000, 0, ], [1790287200000, 0, ], [1790373600000, 0, ], [1790460000000, 0, ], [1790546400000, 0, ], [1790632800000, 0, ], [1790719200000, 5.96, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1790805600000, 5.96, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1790892000000, 5.96, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1790978400000, 5.96, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1791064800000, 5.96, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1791151200000, 5.96, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1791237600000, 5.96, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1791324000000, 0, ], [1791410400000, 0, ], [1791496800000, 0, ], [1791583200000, 0, ], [1791669600000, 0, ], [1791756000000, 0, ], [1791842400000, 0, ], [1791928800000, 0, ], [1792015200000, 0, ], [1792101600000, 0, ], [1792188000000, 0, ], [1792274400000, 0, ], [1792360800000, 0, ], [1792447200000, 0, ], [1792533600000, 0, ], [1792620000000, 0, ], [1792706400000, 0, ], [1792792800000, 0, ], [1792879200000, 0, ], [1792965600000, 0, ], [1793052000000, 0, ], [1793138400000, 0, ], [1793224800000, 0, ], [1793311200000, 0, ], [1793397600000, 0, ], [1793484000000, 0, ], [1793570400000, 0, ], [1793656800000, 0, ], [1793743200000, 0, ], [1793829600000, 0, ], [1793916000000, 0, ], [1794002400000, 0, ], [1794088800000, 0, ], [1794175200000, 0, ], [1794261600000, 0, ], [1794348000000, 0, ], [1794351600000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1794438000000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1794524400000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1794610800000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1794697200000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1794783600000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png], [1794870000000, 7.99, https:\/\/img.kupi.cz\/kupi\/thumbs\/loga_shopy\/B96323daf15c19d50d42aee79c99de7f_80.png]","avg":"[1787176800000, 7.99, ], [1787263200000, 7.99, ], [1787349600000, 7.99, ], [1787436000000, 7.99, ], [1787522400000, 7.99, ], [1787608800000, 7.99, ], [1787695200000, 0, ], [1787781600000, 0, ], [1787868000000, 0, ], [1787954400000, 0, ], [1788040800000, 0, ], [1788127200000, 0, ], [1788213600000, 0, ], [1788300000000, 0, ], [1788386400000, 0, ], [1788472800000, 0, ], [1788559200000, 0, ], [1788645600000, 0, ], [1788732000000, 0, ], [1788818400000, 0, ], [1788904800000, 0, ], [1788991200000, 0, ], [1789077600000, 0, ], [1789164000000, 0, ], [1789250400000, 0, ], [1789336800000, 0, ], [1789423200000, 0, ], [1789509600000, 0, ], [1789596000000, 0, ], [1789682400000, 0, ], [1789768800000, 0, ], [1789855200000, 0, ], [1789941600000, 0, ], [1790028000000, 0, ], [1790114400000, 0, ], [1790200800000, 0, ], [1790287200000, 0, ], [1790373600000, 0, ], [1790460000000, 0, ], [1790546400000, 0, ], [1790632800000, 0, ], [1790719200000, 5.96, ], [1790805600000, 5.96, ], [1790892000000, 5.96, ], [1790978400000, 5.96, ], [1791064800000, 5.96, ], [1791151200000, 5.96, ], [1791237600000, 5.96, ], [1791324000000, 0, ], [1791410400000, 0, ], [1791496800000, 0, ], [1791583200000, 0, ], [1791669600000, 0, ], [1791756000000, 0, ], [1791842400000, 0, ], [1791928800000, 0, ], [1792015200000, 0, ], [1792101600000, 0, ], [1792188000000, 0, ], [1792274400000, 0, ], [1792360800000, 0, ], [1792447200000, 0, ], [1792533600000, 0, ], [1792620000000, 0, ], [1792706400000, 0, ], [1792792800000, 0, ], [1792879200000, 0, ], [1792965600000, 0, ], [1793052000000, 0, ], [1793138400000, 0, ], [1793224800000, 0, ], [1793311200000, 0, ], [1793397600000, 0, ], [1793484000000, 0, ], [1793570400000, 0, ], [1793656800000, 0, ], [1793743200000, 0, ], [1793829600000, 0, ], [1793916000000, 0, ], [1794002400000, 0, ], [1794088800000, 0, ], [1794175200000, 0, ], [1794261600000, 0, ], [1794348000000, 0, ], [1794351600000, 7.99, ], [1794438000000, 7.99, ], [1794524400000, 7.99, ], [1794610800000, 7.99, ], [1794697200000, 7.99, ], [1794783600000, 7.99, ], [1794870000000, 7.99, ]","bef":"","unit":"100 g"},
+            avgs = graph_data.avg.split('], ['),
+            dates = [];
+            newDates = [];
+            avg_values = [];
+            low_imgs = [];
+            lows = graph_data.low.split('], [');
+            low_values = [],
+            now_date = new Date(),
+            now_date = getFormatedDateToGraph(now_date),
+            now_date_point = null,
+            nowDatePoint = null
+            plot_width = null,
+            plot_color = null;
+        for(i in avgs) {
+            var avg = avgs[i].replace(/\[/gi, "").replace(/\]/gi, "").split(','),
+                avg_date = parseInt(avg[0]),
+                avg_date = new Date(avg_date),
+                formated_date = getFormatedDateToGraph(avg_date),
+                avg_val = parseFloat($.trim(avg[1]));
+            if(formated_date == now_date) {
+                now_date_point = i;
+            }
+
+            newDates.push(avg_date.toLocaleDateString('cs-CZ'));
+            dates.push(formated_date);
+            avg_values.push(avg_val);
+        }
+        for(i in lows) {
+            var low = lows[i].replace(/\[/gi, "").replace(/\]/gi, "").split(','),
+                low_date = parseInt(low[0]),
+                low_date = new Date(low_date),
+                formated_date = getFormatedDateToGraph(low_date),
+                low_val = parseFloat($.trim(low[1]));
+            low_imgs[formated_date] = low[2];
+            low_values.push(low_val);
+        }
+        var cmn_values = [],
+            cmn_imgs = [];
+        cmns = graph_data.bef.split('], [');
+
+        for(i in cmns) {
+            var cmn = cmns[i].replace(/\[/gi, "").replace(/\]/gi, "").split(','),
+                cmn_date = parseInt(cmn[0]),
+                cmn_date = new Date(cmn_date),
+                formated_date = getFormatedDateToGraph(cmn_date),
+                cmn_val = parseFloat($.trim(cmn[1]));
+            cmn_imgs[formated_date] = cmn[2];
+            cmn_values.push(cmn_val);
+        }
+        if(now_date_point) {
+            now_date_point = now_date_point - (avg_values.length - dates.length);
+            plot_width = 2;
+            plot_color = '#5176EB';
+        }
+
+        getDates = setDates(newDates, 14);
+        avg_values = avg_values.slice(-getDates.length);
+        cmn_values = cmn_values.slice(-getDates.length);
+        low_values = low_values.slice(-getDates.length);
+
+        if(!now_date_point) {
+            var new_dates = [],
+                diffdate = new Date(2026, 10, 17);
+            for(d in dates) {
+                var date = dates[d].replace('<br>','').split('.'),
+                    curr_date = new Date(date[2], date[1]-1, date[0]);
+                new_dates.push(curr_date);
+            }
+            new_dates.sort(function(a, b) {
+                var distancea = Math.abs(diffdate - a);
+                var distanceb = Math.abs(diffdate - b);
+                return distancea - distanceb;
+            });
+            var closest_date = new_dates[0],
+                closest_date = getFormatedDateToGraph(closest_date);
+            for(d in dates) {
+                if(dates[d] == closest_date && d < dates.length - 1) {
+                    now_date_point = d-0.5;
+                }
+            }
+            if(now_date_point) {
+                plot_width = 2;
+                plot_color = '#5176EB';
+            }
+        }
+
+
+        $(function () {
+            $('#container').highcharts({
+                chart: {
+                    height: window.innerWidth <= 767 ? 260 : 230,
+                    style: {
+                        fontFamily: "'Trivia Seznam', Arial, sans-serif"
+                    }
+                },
+                title: {
+                    text: ''
+                },
+                xAxis: {
+                    categories: getDates,
+                    plotLines: [{
+                        color: plot_color,
+                        width: plot_width,
+                        value: nowDatePoint
+                    },
+                        {
+                            color: "#C0D0E0",
+                            width: 1,
+                            value: -0.5
+                        }]
+                },
+                yAxis: {
+                    title: {
+                        text: ''
+                    },
+                    labels: {
+                        formatter: function () {
+                            return this.value + ' Kč / 100 g';
+                        }
+                    }
+                },
+                tooltip: {
+                    enabled: true,
+                    shared: false,
+                    borderRadius: 14,
+                    shadow: false,
+                    useHTML: true,
+                    style: {
+                        fontSize: '.8em'
+                    },
+                    formatter: function() {
+                        var priceResult = (this.y > 0) ? number_format(this.y, 2, ',', ' ') + '/ 100 g' : 'Není akce';
+                        return '<span class="graph-circle" style="background:'+this.color+'"></span>' + this.x.replace('<br>', ' ') + '<br /><strong>'+ priceResult + '</strong>';
+                    }
+                },
+                legend: {
+                    layout: ('horizontal'),
+                    align: (window.innerWidth <= 767 ? 'left' : 'center'),
+                    x:(window.innerWidth <= 767 ? -10 : 0),
+                    y: 0,
+                    verticalAlign: ('top'),
+                    borderWidth: 0,
+                    itemMarginTop: 0,
+                    itemMarginBottom:0,
+                    padding: 3,
+                    itemWidth: (window.innerWidth <= 767 ? 300 : '')
+                },
+                series: [{
+                    name: 'Nejnižší akční cena',
+                    marker: {
+                        symbol: 'circle',
+                        fillColor: '#FFFFFF',
+                        lineColor: '#27D62C',
+                        lineWidth: 1,
+                        states: {
+                            hover: {
+                                fillColor: '#FFFFFF',
+                                lineColor: '#27D62C',
+                                lineWidth: 1
+                            }
+                        }
+                    },
+                    zones: [{
+                        color: '#27D62C'
+                    }],
+                    data: low_values
+                },
+                    {
+                        name: 'Běžná cena',
+                        marker: {
+                            symbol: 'circle',
+                            fillColor: '#fff',
+                            lineColor: '#FF7F0E',
+                            lineWidth: 1,
+                            states: {
+                                hover: {
+                                    fillColor: '#FFFFFF',
+                                    lineColor: '#FF7F0E',
+                                    lineWidth: 1
+                                }
+                            }
+                        },
+                        zones: [{
+                            color: '#FF7F0E'
+                        }],
+                        data: cmn_values,
+                        dashStyle: 'dash'
+                    },
+                    {
+                        name: 'Průměrná akční cena',
+                        marker: {
+                            symbol: 'circle',
+                            fillColor: '#FFFFFF',
+                            lineColor: '#9725DD',
+                            lineWidth: 1,
+                            states: {
+                                hover: {
+                                    fillColor: '#FFFFFF',
+                                    lineColor: '#9725DD',
+                                    lineWidth: 1
+                                }
+                            }
+                        },
+                        zones: [{
+                            color: '#9725DD'
+                        }],
+                        data: avg_values,
+                        dashStyle: 'dash'
+                    }]
+            });
+        });
+        $(document).on('mouseleave', '.highcharts-container', function(){
+            $('.highcharts-container .tooltip_el').remove();
+        });
+    </script>

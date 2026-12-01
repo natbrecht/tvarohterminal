@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tvaroh Terminal</string>
+    <string name="widget_name">Tvaroh Terminal deals</string>
+    <string name="widget_description">Best current deal for every item you follow</string>
+</resources>
